@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
+/* ── Dark mode defaults ──────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background:   #0a0a0a;
+  --foreground:   #ffffff;
+  --accent:       #5dcaa5;
+  --accent-gold:  #ef9f27;
+  --card-bg:      rgba(26, 26, 26, 0.75);
+
+  /* Semantic tokens */
+  --section-bg:      #0a0a0a;
+  --fg-primary:      #ffffff;
+  --fg-secondary:    rgba(255,255,255,0.65);
+  --fg-muted:        rgba(255,255,255,0.42);
+  --fg-faint:        rgba(255,255,255,0.2);
+  --surface:         rgba(255,255,255,0.035);
+  --surface-hover:   rgba(255,255,255,0.065);
+  --border-subtle:   rgba(255,255,255,0.07);
+  --border-medium:   rgba(255,255,255,0.13);
+  --edge-fade-color: #0a0a0a;
+  --nav-bg:          rgba(0,0,0,0.65);
+  --nav-border:      rgba(255,255,255,0.06);
 }
+
+/* ── Light mode overrides ────────────────────────────────── */
+[data-theme="light"] {
+  --background:   #F8F6F2;
+  --foreground:   #111111;
+  --card-bg:      rgba(255,255,255,0.78);
+
+  --section-bg:      #F8F6F2;
+  --fg-primary:      #111111;
+  --fg-secondary:    rgba(17,17,17,0.65);
+  --fg-muted:        rgba(17,17,17,0.42);
+  --fg-faint:        rgba(17,17,17,0.2);
+  --surface:         rgba(255,255,255,0.6);
+  --surface-hover:   rgba(255,255,255,0.82);
+  --border-subtle:   rgba(0,0,0,0.07);
+  --border-medium:   rgba(0,0,0,0.13);
+  --edge-fade-color: #F8F6F2;
+  --nav-bg:          rgba(248,246,242,0.72);
+  --nav-border:      rgba(0,0,0,0.07);
+}
+
+/* ── Tailwind custom light variant ───────────────────────── */
+@custom-variant light ([data-theme="light"] &);
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-accent: var(--accent);
+  --color-accent-gold: var(--accent-gold);
+  --color-card-bg: var(--card-bg);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-artistic: var(--font-alfa), "Alfa Slab One", serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+
+/* ── Light Mode Section Overrides ───────────────────────── */
+[data-theme="light"] #about,
+[data-theme="light"] #contact,
+[data-theme="light"] footer {
+  transition: background-color 0.45s ease;
+}
+
+/* Text: white → charcoal in light mode */
+[data-theme="light"] #about .text-white,
+[data-theme="light"] #contact .text-white,
+[data-theme="light"] footer .text-white {
+  color: #111111 !important;
+}
+
+/* Top/bottom gradient rules — swap glow color */
+[data-theme="light"] #about .bg-gradient-to-t.from-black\/85,
+[data-theme="light"] #about .bg-gradient-to-r.from-black\/40 {
+  opacity: 0.55;
+}
+
+/* Borders: white opacity → black opacity */
+[data-theme="light"] #about [class*="border-white"],
+[data-theme="light"] #contact [class*="border-white"],
+[data-theme="light"] footer [class*="border-white"] {
+  border-color: rgba(0, 0, 0, 0.09) !important;
+}
+
+/* Glass surfaces */
+[data-theme="light"] #contact [class*="bg-white\\/"],
+[data-theme="light"] footer [class*="bg-white\\/"] {
+  background-color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* ── Custom Scrollbar ── */
+main::-webkit-scrollbar {
+  width: 3px;
+}
+main::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+main::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-gold) 100%);
+  border-radius: 999px;
+}
+main::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Firefox */
+main {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) #0a0a0a;
+}
+
+/* Custom utility classes */
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility glass-card {
+  background-color: var(--color-card-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
